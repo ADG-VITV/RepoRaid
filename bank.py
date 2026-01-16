@@ -1,4 +1,9 @@
 class Bank:
+    def __init__(self):
+        self.accounts = {}
+
+    def get_account(self, account_number):
+        return self.accounts.get(account_number, None)class Bank:
     
     def __init__(self, name):
         # Manages accounts, transactions, and loans. Generates unique account numbers.
