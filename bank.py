@@ -11,6 +11,27 @@ export class Bank {
     this.accounts.set(account.accountNumber, account);
   }
 
+  public withdraw(accountNumber: string, amount: number): boolean {
+    const account = this.accounts.get(accountNumber);
+    if (account && account.balance >= amount) {
+      account.withdraw(amount);
+      return true;
+    }
+    return false;
+  }
+}import { Account } from './account';
+
+export class Bank {
+  private accounts: Map<string, Account>;
+
+  constructor() {
+    this.accounts = new Map();
+  }
+
+  public addAccount(account: Account): void {
+    this.accounts.set(account.accountNumber, account);
+  }
+
   public transferFunds(fromAccountNumber: string, toAccountNumber: string, amount: number): boolean {
     const fromAccount = this.accounts.get(fromAccountNumber);
     const toAccount = this.accounts.get(toAccountNumber);
