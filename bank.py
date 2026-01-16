@@ -1,4 +1,34 @@
-import { v4 as uuidv4 } from 'uuid';
+import { Account } from './account';
+
+export class Bank {
+  private accounts: Map<string, Account>;
+
+  constructor() {
+    this.accounts = new Map();
+  }
+
+  public addAccount(account: Account): void {
+    this.accounts.set(account.accountNumber, account);
+  }
+
+  public transferFunds(fromAccountNumber: string, toAccountNumber: string, amount: number): boolean {
+    const fromAccount = this.accounts.get(fromAccountNumber);
+    const toAccount = this.accounts.get(toAccountNumber);
+
+    if (!fromAccount || !toAccount) {
+      return false;
+    }
+
+    if (fromAccount.balance < amount) {
+      return false;
+    }
+
+    fromAccount.withdraw(amount);
+    toAccount.deposit(amount);
+
+    return true;
+  }
+}import { v4 as uuidv4 } from 'uuid';
 
 interface Account {
   id: string;
