@@ -1,4 +1,24 @@
-class Bank:
+import { v4 as uuidv4 } from 'uuid';
+
+interface Account {
+  id: string;
+  owner: string;
+  balance: number;
+}
+
+class Bank {
+  private accounts: Account[] = [];
+
+  create_account(owner: string): Account {
+    const account: Account = {
+      id: uuidv4(),
+      owner,
+      balance: 0
+    };
+    this.accounts.push(account);
+    return account;
+  }
+}class Bank:
     
     def __init__(self, name):
         # Manages accounts, transactions, and loans. Generates unique account numbers.
