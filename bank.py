@@ -84,9 +84,67 @@ class Account:
         pass
 
     
-    def overdraft_protection(self, amount):
-        # Checks if a withdrawal amount is within available balance.
-        pass
+    def overdraft_protection(self, amount, overdraft_limit=500.0):
+        """
+        Checks if a withdrawal amount is within the available balance plus
+        an optional overdraft limit. If the withdrawal is within the allowed
+        range, it processes the withdrawal and records the transaction.
+
+        Args:
+            amount (float): The amount to withdraw.
+            overdraft_limit (float): Maximum overdraft allowance (default 500.0).
+
+        Returns:
+            dict: A result dictionary containing:
+                - success (bool): Whether the withdrawal was processed.
+                - message (str): A human-readable status message.
+                - balance (float): The account balance after the operation.
+                - overdraft_used (float): How much overdraft was used (0 if none).
+        """
+        # Validate withdrawal amount
+        if not isinstance(amount, (int, float)) or amount <= 0:
+            return {
+                "success": False,
+                "message": "Invalid withdrawal amount. Must be a positive number.",
+                "balance": self.balance,
+                "overdraft_used": 0.0,
+            }
+
+        available_funds = self.balance + overdraft_limit
+
+        # Case 1: Withdrawal exceeds even the overdraft allowance
+        if amount > available_funds:
+            return {
+                "success": False,
+                "message": (
+                    f"Withdrawal of ${amount:.2f} denied. "
+                    f"Available funds (balance + overdraft): ${available_funds:.2f}."
+                ),
+                "balance": self.balance,
+                "overdraft_used": 0.0,
+            }
+
+        # Case 2: Withdrawal is within normal balance (no overdraft needed)
+        overdraft_used = 0.0
+        if amount > self.balance:
+            overdraft_used = amount - self.balance
+
+        self.balance -= amount
+        self.transactions.append(
+            f"Withdrawal ${amount:.2f} (Overdraft used: ${overdraft_used:.2f})"
+            if overdraft_used > 0
+            else f"Withdrawal ${amount:.2f}"
+        )
+
+        return {
+            "success": True,
+            "message": (
+                f"Withdrawal of ${amount:.2f} processed successfully."
+                + (f" Overdraft used: ${overdraft_used:.2f}." if overdraft_used > 0 else "")
+            ),
+            "balance": self.balance,
+            "overdraft_used": overdraft_used,
+        }
 
     
     def update_contact_information(self, new_contact_info):
