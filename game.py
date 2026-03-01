@@ -13,19 +13,33 @@ class Player:
     
     def check_status(self):
         # Displays current player status, show None if no items
-        pass
+        print(f"Health: {self.health}")
+        print(f"Fuel: {self.fuel}")
+        print(f"Gold: {self.gold}")
+        print(f"Oxygen: {self.oxygen}")
+        print(f"XP: {self.xp}")
+        print(f"Level: {self.level}")
+        print(f"Items: {self.items if self.items else None}")
     
     def level_up(self):
         # XP required to level up: 100; resets XP to 0 after leveling up and print appropriate message
-        pass
+        if self.xp >= 100:
+            self.level += 1
+            self.xp = 0
+            print(f"Level up! You are now level {self.level}!")
     
     def use_oxygen(self):
         # Oxygen limit: 100; cannot use oxygen if supply is below 10 and print appropriate message
-        pass
+        if self.oxygen < 10:
+            print("Oxygen supply too low! Cannot use oxygen.")
+        else:
+            self.oxygen = min(100, self.oxygen + 10)
+            print(f"Oxygen used. Current oxygen: {self.oxygen}")
     
     def collect_gold(self, amount):
         # Collects gold and increment amount with appropriate message
-        pass
+        self.gold += amount
+        print(f"Collected {amount} gold! Total gold: {self.gold}")
 
 class Alien:
     def __init__(self, name, health, attack):
@@ -36,7 +50,10 @@ class Alien:
     
     def attack_player(self, player):
         # Alien attack damage varies between 3 and its max attack power, reduce player health and show appropriate message
-        pass
+        damage = random.randint(3, self.attack)
+        player.health -= damage
+        print(f"{self.name} attacks you for {damage} damage! Your health: {player.health}")
+
 class SpaceGame:
     def __init__(self):
         # Initializes game with a player character
@@ -81,7 +98,10 @@ class SpaceGame:
     
     def alien_encounter(self):
         # Creates a random alien encounter for combat, call create_alien() and combat() and display appropriate message
-        pass
+        print("An alien appears!")
+        alien = self.create_alien()
+        print(f"You encountered a {alien.name} with {alien.health} health!")
+        self.combat(alien)
     
     def create_alien(self):
         # Defines possible alien enemies with varying stats
@@ -97,50 +117,66 @@ class SpaceGame:
     def combat(self, alien):
         # Combat loop: Player and alien take turns attacking until one is defeated, loot alien if you win and
         # print appropriate messages for each outcome
-        pass
+        print(f"Combat begins against {alien.name}!")
+        while self.player.health > 0 and alien.health > 0:
+            self.attack_alien(alien)
+            if alien.health > 0:
+                alien.attack_player(self.player)
+        if self.player.health <= 0:
+            print("You have been defeated! Game Over.")
+        else:
+            print(f"You defeated the {alien.name}!")
+            self.loot_alien(alien)
     
     def attack_alien(self, alien):
         # Player deals random damage between 5 and 15 to the alien; print appropriate message as well
-        pass
+        damage = random.randint(5, 15)
+        alien.health -= damage
+        print(f"You attack the {alien.name} for {damage} damage! Alien health: {max(0, alien.health)}")
     
     def loot_alien(self, alien):
         # Player loots between 10 and 50 gold from a defeated alien by calling collect_gold()
-        pass
+        loot = random.randint(10, 50)
+        self.player.collect_gold(loot)
     
     def find_resources(self):
         # Player finds resources, adding between 5 and 50 gold by calling collect_gold()
-        pass
+        amount = random.randint(5, 50)
+        print("You found resources on this planet!")
+        self.player.collect_gold(amount)
     
     def fuel_station(self):
         # Fuel station restores between 5 and 20 fuel and print appropriate message
-        pass
+        fuel_gained = random.randint(5, 20)
+        self.player.fuel += fuel_gained
+        print(f"You found a fuel station! Restored {fuel_gained} fuel. Total fuel: {self.player.fuel}")
     
     def empty_planet(self):
         # display "This planet is barren. Nothing to see here."
-        pass
+        print("This planet is barren. Nothing to see here.")
     
     def asteroid_field(self):
         # display "You navigate through an asteroid field, avoiding collisions!"
-        pass
+        print("You navigate through an asteroid field, avoiding collisions!")
     
     def space_pirates(self):
         # display "Pirates attack your ship! Will you fight or escape?"
-        pass
+        print("Pirates attack your ship! Will you fight or escape?")
     
     def ancient_ruins(self):
         # display "You discovered ancient alien ruins with hidden technology!"
-        pass
+        print("You discovered ancient alien ruins with hidden technology!")
     
     def lost_colony(self):
         # display "You find a lost human colony struggling to survive."
-        pass
+        print("You find a lost human colony struggling to survive.")
     
     def abandoned_ship(self):
         print("An abandoned spaceship drifts in the void. Do you explore it?")
     
     def black_hole(self):
         # display "A black hole is nearby! Will you attempt to study it or flee?"
-        pass
+        print("A black hole is nearby! Will you attempt to study it or flee?")
 
 if __name__ == "__main__":
     game = SpaceGame()
