@@ -21,7 +21,11 @@ class Player:
     
     def use_oxygen(self):
         # Oxygen limit: 100; cannot use oxygen if supply is below 10 and print appropriate message
-        pass
+        if self.oxygen < 10:
+            print("Oxygen supply too low! Cannot use oxygen.")
+        else:
+            self.oxygen -= 10
+            print(f"Used oxygen. Remaining oxygen: {self.oxygen}")
     
     def collect_gold(self, amount):
         # Collects gold and increment amount with appropriate message
