@@ -36,7 +36,10 @@ class Bank:
     
     def generate_account_statement(self, account_number):
         # Generates a transaction history for a given account number, return None if no account number found
-        pass
+        account = self.get_account(account_number)
+        if account is None:
+            return None
+        return account.get_transaction_history()
 
 
     
