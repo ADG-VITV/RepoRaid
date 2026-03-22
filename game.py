@@ -121,7 +121,7 @@ class SpaceGame:
     
     def asteroid_field(self):
         # display "You navigate through an asteroid field, avoiding collisions!"
-        pass
+        print("You navigate through an asteroid field, avoiding collisions!")
     
     def space_pirates(self):
         # display "Pirates attack your ship! Will you fight or escape?"
