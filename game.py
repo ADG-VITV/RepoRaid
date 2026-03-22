@@ -101,7 +101,9 @@ class SpaceGame:
     
     def attack_alien(self, alien):
         # Player deals random damage between 5 and 15 to the alien; print appropriate message as well
-        pass
+        damage = random.randint(5, 15)
+        alien.health -= damage
+        print(f"You attack {alien.name} for {damage} damage! Alien health: {alien.health}")
     
     def loot_alien(self, alien):
         # Player loots between 10 and 50 gold from a defeated alien by calling collect_gold()
