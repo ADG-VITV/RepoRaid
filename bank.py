@@ -25,7 +25,11 @@ class Bank:
 
     def close_account(self, account_number):
         # Closes an account by removing it from the list.
-        pass
+        for account in self.accounts:
+            if account.account_number == account_number:
+                self.accounts.remove(account)
+                return True
+        return False
 
 
     def transfer_funds(self, from_account, to_account, amount):
