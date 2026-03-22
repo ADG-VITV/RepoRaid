@@ -47,7 +47,12 @@ class Bank:
     
     def process_loan_payments(self):
         # Processes loan payments by deducting the installment amount from the balance.
-        pass
+        for loan in self.loans:
+            installment = loan.amount / loan.tenure
+            account = self.get_account(loan.account_number)
+            if account and account.balance >= installment:
+                account.balance -= installment
+                loan.remaining_balance -= installment
 
 
 class Account:
