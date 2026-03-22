@@ -17,7 +17,10 @@ class Player:
     
     def level_up(self):
         # XP required to level up: 100; resets XP to 0 after leveling up and print appropriate message
-        pass
+        if self.xp >= 100:
+            self.level += 1
+            self.xp = 0
+            print(f"Congratulations! You leveled up to Level {self.level}!")
     
     def use_oxygen(self):
         # Oxygen limit: 100; cannot use oxygen if supply is below 10 and print appropriate message
