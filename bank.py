@@ -10,7 +10,10 @@ class Bank:
     
     def create_account(self, account_holder, initial_balance):
         # Creates a new account with a unique number and initial balance, add it to accounts array and return account number
-        pass
+        account_number = len(self.accounts) + 1
+        account = Account(account_number, account_holder, initial_balance)
+        self.accounts.append(account)
+        return account_number
 
     
     def get_account(self, account_number):
