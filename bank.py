@@ -15,7 +15,10 @@ class Bank:
     
     def get_account(self, account_number):
         # Retrieves an account by its number, returns None if not found.
-        pass
+        for account in self.accounts:
+            if account.account_number == account_number:
+                return account
+        return None
 
     
     def list_accounts(self):
