@@ -13,7 +13,13 @@ class Player:
     
     def check_status(self):
         # Displays current player status, show None if no items
-        pass
+        print(f"Health: {self.health}")
+        print(f"Fuel: {self.fuel}")
+        print(f"Gold: {self.gold}")
+        print(f"Oxygen: {self.oxygen}")
+        print(f"XP: {self.xp}")
+        print(f"Level: {self.level}")
+        print(f"Items: {self.items if self.items else None}")
     
     def level_up(self):
         # XP required to level up: 100; resets XP to 0 after leveling up and print appropriate message
