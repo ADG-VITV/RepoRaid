@@ -109,7 +109,9 @@ class SpaceGame:
     
     def find_resources(self):
         # Player finds resources, adding between 5 and 50 gold by calling collect_gold()
-        pass
+        gold = random.randint(5, 50)
+        print("You found some resources!")
+        self.player.collect_gold(gold)
     
     def fuel_station(self):
         # Fuel station restores between 5 and 20 fuel and print appropriate message
