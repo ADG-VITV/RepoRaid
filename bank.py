@@ -31,7 +31,11 @@ class Bank:
     def transfer_funds(self, from_account, to_account, amount):
         # Transfers funds between accounts if sufficient balance is available, return boolean values depending on
         # transfer success
-        pass
+        if from_account.balance >= amount:
+            from_account.balance -= amount
+            to_account.balance += amount
+            return True
+        return False
 
     
     def generate_account_statement(self, account_number):
