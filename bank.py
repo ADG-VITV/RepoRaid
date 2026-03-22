@@ -20,7 +20,8 @@ class Bank:
     
     def list_accounts(self):
         # Lists all accounts with their details like account number, holder, balance
-        pass
+        for account in self.accounts:
+            print(f"Account Number: {account.account_number}, Holder: {account.account_holder}, Balance: {account.balance}")
 
 
     def close_account(self, account_number):
