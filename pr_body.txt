@@ -1,0 +1,15 @@
+## 🛠️ Automated Fix for #21
+
+### Summary
+Implements `list_accounts()` by returning structured account snapshots containing number, holder, and balance, with regression tests for empty banks, balance updates, and copy safety.
+
+### Payout Details
+- **Wallet (EVM):** 0xe744f6791a685b0A0cC316ED44375B69361c837F
+- **Solana:** 8BsByR6rPqxDPku6dYtdoiSk6bdgE9YETbLQF2RGSw1C
+
+
+/claim #21
+/payout EVM: 0xe744f6791a685b0A0cC316ED44375B69361c837F
+/payout SOL: 8BsByR6rPqxDPku6dYtdoiSk6bdgE9YETbLQF2RGSw1C 
+
+PoA-Signature: poa_22b7d0f42b09b724
