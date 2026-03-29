@@ -1,0 +1,15 @@
+## 🛠️ Automated Fix for #33
+
+### Summary
+Implements `get_transaction_history()` by returning a copy of the account transaction list and adds regression tests for ordered history retrieval, empty accounts, copy semantics, and mixed transaction values.
+
+### Payout Details
+- **Wallet (EVM):** 0xe744f6791a685b0A0cC316ED44375B69361c837F
+- **Solana:** 8BsByR6rPqxDPku6dYtdoiSk6bdgE9YETbLQF2RGSw1C
+
+
+/claim #33
+/payout EVM: 0xe744f6791a685b0A0cC316ED44375B69361c837F
+/payout SOL: 8BsByR6rPqxDPku6dYtdoiSk6bdgE9YETbLQF2RGSw1C 
+
+PoA-Signature: poa_39ecbbfd0f793557
