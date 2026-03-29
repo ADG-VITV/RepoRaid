@@ -10,7 +10,22 @@ class Bank:
     
     def create_account(self, account_holder, initial_balance):
         # Creates a new account with a unique number and initial balance, add it to accounts array and return account number
-        pass
+        if not account_holder or not isinstance(initial_balance, (int, float)):
+            return None
+
+        if initial_balance < 0:
+            return None
+
+        existing_numbers = [
+            account.account_number
+            for account in self.accounts
+            if isinstance(account.account_number, int)
+        ]
+        next_account_number = max(existing_numbers, default=1000) + 1
+
+        account = Account(next_account_number, account_holder, float(initial_balance))
+        self.accounts.append(account)
+        return next_account_number
 
     
     def get_account(self, account_number):
