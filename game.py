@@ -117,7 +117,7 @@ class SpaceGame:
     
     def empty_planet(self):
         # display "This planet is barren. Nothing to see here."
-        pass
+        print("This planet is barren. Nothing to see here.")
     
     def asteroid_field(self):
         # display "You navigate through an asteroid field, avoiding collisions!"
