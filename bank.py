@@ -81,7 +81,13 @@ class Account:
     
     def apply_interest(self, rate):
         # Applies interest based on a given rate.
-        pass
+        if not isinstance(rate, (int, float)):
+            return False
+
+        interest = self.balance * rate
+        self.balance += interest
+        self.transactions.append(("Deposit", interest))
+        return interest
 
     
     def overdraft_protection(self, amount):
