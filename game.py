@@ -97,7 +97,20 @@ class SpaceGame:
     def combat(self, alien):
         # Combat loop: Player and alien take turns attacking until one is defeated, loot alien if you win and
         # print appropriate messages for each outcome
-        pass
+        print(f"A hostile {alien.name} appears!")
+        while self.player.health > 0 and alien.health > 0:
+            self.attack_alien(alien)
+            if alien.health <= 0:
+                print(f"You defeated the {alien.name}!")
+                self.loot_alien(alien)
+                return True
+
+            alien.attack_player(self.player)
+            if self.player.health <= 0:
+                print("You were defeated in combat!")
+                return False
+
+        return self.player.health > 0
     
     def attack_alien(self, alien):
         # Player deals random damage between 5 and 15 to the alien; print appropriate message as well
