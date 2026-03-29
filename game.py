@@ -25,7 +25,8 @@ class Player:
     
     def collect_gold(self, amount):
         # Collects gold and increment amount with appropriate message
-        pass
+        self.gold += amount
+        print(f"You collected {amount} gold!")
 
 class Alien:
     def __init__(self, name, health, attack):
