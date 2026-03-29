@@ -36,7 +36,9 @@ class Alien:
     
     def attack_player(self, player):
         # Alien attack damage varies between 3 and its max attack power, reduce player health and show appropriate message
-        pass
+        damage = random.randint(3, self.attack)
+        player.health -= damage
+        print(f"{self.name} attacks you for {damage} damage!")
 class SpaceGame:
     def __init__(self):
         # Initializes game with a player character
