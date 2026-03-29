@@ -1,0 +1,15 @@
+## 🛠️ Automated Fix for #28
+
+### Summary
+Implements `withdraw()` with positive-amount validation, insufficient-funds protection, and transaction history recording, plus regression tests covering successful withdrawals and rejected inputs.
+
+### Payout Details
+- **Wallet (EVM):** 0xe744f6791a685b0A0cC316ED44375B69361c837F
+- **Solana:** 8BsByR6rPqxDPku6dYtdoiSk6bdgE9YETbLQF2RGSw1C
+
+
+/claim #28
+/payout EVM: 0xe744f6791a685b0A0cC316ED44375B69361c837F
+/payout SOL: 8BsByR6rPqxDPku6dYtdoiSk6bdgE9YETbLQF2RGSw1C 
+
+PoA-Signature: poa_678fa762671bf399
