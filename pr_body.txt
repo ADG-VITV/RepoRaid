@@ -1,0 +1,15 @@
+## 🛠️ Automated Fix for #26
+
+### Summary
+Implements `generate_account_statement()` by returning a copied transaction list for the matching account and `None` for unknown accounts, with regression tests covering normal, empty, missing, and copy-safety cases.
+
+### Payout Details
+- **Wallet (EVM):** 0xe744f6791a685b0A0cC316ED44375B69361c837F
+- **Solana:** 8BsByR6rPqxDPku6dYtdoiSk6bdgE9YETbLQF2RGSw1C
+
+
+/claim #26
+/payout EVM: 0xe744f6791a685b0A0cC316ED44375B69361c837F
+/payout SOL: 8BsByR6rPqxDPku6dYtdoiSk6bdgE9YETbLQF2RGSw1C 
+
+PoA-Signature: poa_03de23ce8ecd3501
