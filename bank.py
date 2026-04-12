@@ -1,3 +1,5 @@
+import time
+
 class Bank:
     
     def __init__(self, name):
@@ -6,48 +8,113 @@ class Bank:
         self.accounts = []
         self.transactions = []
         self.loans = []
+        self._next_account_number = 1000
 
     
     def create_account(self, account_holder, initial_balance):
         # Creates a new account with a unique number and initial balance, add it to accounts array and return account number
-        pass
+        account_number = self._next_account_number
+        self._next_account_number += 1
+        account = Account(account_number, account_holder, initial_balance)
+        self.accounts.append(account)
+        return account_number
 
     
     def get_account(self, account_number):
         # Retrieves an account by its number, returns None if not found.
-        pass
+        for account in self.accounts:
+            if account.account_number == account_number:
+                return account
+        return None
 
     
     def list_accounts(self):
         # Lists all accounts with their details like account number, holder, balance
-        pass
+        result = []
+        for account in self.accounts:
+            result.append({
+                "account_number": account.account_number,
+                "holder": account.account_holder,
+                "balance": account.balance
+            })
+        return result
 
 
     def close_account(self, account_number):
         # Closes an account by removing it from the list.
-        pass
+        account = self.get_account(account_number)
+        if account:
+            self.accounts.remove(account)
+            return True
+        return False
 
 
     def transfer_funds(self, from_account, to_account, amount):
         # Transfers funds between accounts if sufficient balance is available, return boolean values depending on
         # transfer success
-        pass
+        from_acc = self.get_account(from_account)
+        to_acc = self.get_account(to_account)
+        
+        if from_acc is None or to_acc is None:
+            return False
+        
+        if from_acc.balance < amount:
+            return False
+        
+        from_acc.withdraw(amount)
+        to_acc.deposit(amount)
+        
+        self.transactions.append({
+            "type": "transfer",
+            "from": from_account,
+            "to": to_account,
+            "amount": amount
+        })
+        
+        return True
 
     
     def generate_account_statement(self, account_number):
         # Generates a transaction history for a given account number, return None if no account number found
-        pass
+        account = self.get_account(account_number)
+        if account is None:
+            return None
+        
+        return {
+            "account_number": account.account_number,
+            "holder": account.account_holder,
+            "balance": account.balance,
+            "transactions": account.transactions
+        }
 
 
     
     def calculate_total_assets(self):
         # Calculates the total assets by summing all account balances.
-        pass
+        total = 0.0
+        for account in self.accounts:
+            total += account.balance
+        return total
 
     
     def process_loan_payments(self):
         # Processes loan payments by deducting the installment amount from the balance.
-        pass
+        for loan in self.loans:
+            account = self.get_account(loan.account_number)
+            if account and loan.remaining_balance > 0:
+                installment = loan.amount / loan.tenure
+                interest = loan.calculate_interest()
+                total_payment = installment + interest
+                if account.balance >= total_payment:
+                    account.balance -= total_payment
+                    loan.remaining_balance -= installment
+                    if loan.remaining_balance < 0:
+                        loan.remaining_balance = 0
+                    account.transactions.append({
+                        "type": "loan_payment",
+                        "amount": total_payment,
+                        "loan_id": loan.loan_id
+                    })
 
 
 class Account:
@@ -57,41 +124,54 @@ class Account:
         self.account_holder = account_holder
         self.balance = balance
         self.transactions = []
+        self.contact_info = None
 
     
     def deposit(self, amount):
-        # Deposits a positive amount to the account and records the transaction. When adding transaction to array specift "Deposit" and amount
-        pass
+        # Deposits a positive amount to the account and records the transaction. When adding transaction to array specify "Deposit" and amount
+        if amount > 0:
+            self.balance += amount
+            self.transactions.append({"type": "Deposit", "amount": amount})
+            return True
+        return False
 
     
     def withdraw(self, amount):
         # Withdraws an amount if sufficient balance is available. When adding into transactions array, specify Withdraw and amount
-        pass
+        if amount > 0 and self.balance >= amount:
+            self.balance -= amount
+            self.transactions.append({"type": "Withdraw", "amount": amount})
+            return True
+        return False
 
     
     def get_balance(self):
         # Returns the current balance of the account.
-        pass
+        return self.balance
 
     
     def get_transaction_history(self):
         # Retrieves the transaction history of the account.
-        pass
+        return self.transactions
 
     
     def apply_interest(self, rate):
         # Applies interest based on a given rate.
-        pass
+        interest = self.balance * rate
+        self.balance += interest
+        self.transactions.append({"type": "Interest", "amount": interest})
+        return interest
 
     
     def overdraft_protection(self, amount):
         # Checks if a withdrawal amount is within available balance.
-        pass
+        return amount <= self.balance
 
     
     def update_contact_information(self, new_contact_info):
         # Updates the contact information of the account holder.
-        pass
+        self.contact_info = new_contact_info
+        return True
 
 
 class Transaction:
@@ -116,7 +196,8 @@ class Transaction:
     
     def reverse_transaction(self):
         # Reverses a transaction by negating the amount.
-        pass
+        self.amount = -self.amount
+        return True
 
 
 class BankEmployee:
@@ -134,12 +215,12 @@ class BankEmployee:
     
     def view_account_details(self, account_number):
         # Views account details given an account number by returning account number
-        pass
+        return account_number
 
     
     def suspend_account(self, account_number):
         # Return suspension message as string
-        pass
+        return f"Account {account_number} has been suspended."
 
     
     def generate_financial_report(self):
@@ -160,22 +241,25 @@ class Loan:
 
     def make_payment(self, amount):
         # Makes a loan payment if the amount is within the remaining balance.
-        pass
+        if amount > 0 and amount <= self.remaining_balance:
+            self.remaining_balance -= amount
+            return True
+        return False
 
     
     def get_remaining_balance(self):
         # Returns the remaining balance of the loan.
-        pass
+        return self.remaining_balance
 
     
     def calculate_interest(self):
         # Calculates interest on the remaining balance.
-        pass
+        return self.remaining_balance * self.interest_rate
 
     
     def check_loan_eligibility(self, account_number, income, credit_score):
         # Checks if an applicant is eligible for a loan based on income(>50k) and credit score(>650). Return boolean
-        pass
+        return income > 50000 and credit_score > 650
 
     # Allows restructuring of the loan with new terms.
     def restructure_loan(self, new_terms):
