@@ -86,7 +86,12 @@ class Account:
     
     def overdraft_protection(self, amount):
         # Checks if a withdrawal amount is within available balance.
-        pass
+        try:
+            requested = float(amount)
+        except (TypeError, ValueError):
+            return False
+
+        return requested > 0 and requested <= self.balance
 
     
     def update_contact_information(self, new_contact_info):
