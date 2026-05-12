@@ -57,6 +57,8 @@ class Account:
         self.account_holder = account_holder
         self.balance = balance
         self.transactions = []
+        self.overdraft_limit = 500.0
+        self.overdraft_used = 0.0
 
     
     def deposit(self, amount):
@@ -86,7 +88,18 @@ class Account:
     
     def overdraft_protection(self, amount):
         # Checks if a withdrawal amount is within available balance.
-        pass
+        if not isinstance(amount, (int, float)) or amount <= 0:
+            return False
+
+        available_funds = self.balance + self.overdraft_limit
+        if amount > available_funds:
+            return False
+
+        self.balance -= amount
+        self.overdraft_used = max(0.0, -self.balance)
+        transaction_type = "Overdraft Withdrawal" if self.overdraft_used else "Withdrawal"
+        self.transactions.append((transaction_type, amount))
+        return True
 
     
     def update_contact_information(self, new_contact_info):
