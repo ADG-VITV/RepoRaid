@@ -57,6 +57,7 @@ class Account:
         self.account_holder = account_holder
         self.balance = balance
         self.transactions = []
+        self.contact_information = {}
 
     
     def deposit(self, amount):
@@ -91,7 +92,17 @@ class Account:
     
     def update_contact_information(self, new_contact_info):
         # Updates the contact information of the account holder.
-        pass
+        if not isinstance(new_contact_info, dict) or not new_contact_info:
+            return False
+
+        for key, value in new_contact_info.items():
+            if not isinstance(key, str) or not key.strip():
+                return False
+            if value is None:
+                return False
+
+        self.contact_information.update(new_contact_info)
+        return True
 
 
 class Transaction:
