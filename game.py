@@ -129,7 +129,7 @@ class SpaceGame:
     
     def ancient_ruins(self):
         # display "You discovered ancient alien ruins with hidden technology!"
-        pass
+        print("You discovered ancient alien ruins with hidden technology!")
     
     def lost_colony(self):
         # display "You find a lost human colony struggling to survive."
