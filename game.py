@@ -25,7 +25,13 @@ class Player:
     
     def collect_gold(self, amount):
         # Collects gold and increment amount with appropriate message
-        pass
+        if amount <= 0:
+            print("No gold collected.")
+            return 0
+
+        self.gold += amount
+        print(f"You collected {amount} gold. Total gold: {self.gold}")
+        return amount
 
 class Alien:
     def __init__(self, name, health, attack):
