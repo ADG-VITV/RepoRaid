@@ -105,7 +105,10 @@ class SpaceGame:
     
     def loot_alien(self, alien):
         # Player loots between 10 and 50 gold from a defeated alien by calling collect_gold()
-        pass
+        loot = random.randint(10, 50)
+        print(f"You defeated {alien.name} and found {loot} gold!")
+        self.player.collect_gold(loot)
+        return loot
     
     def find_resources(self):
         # Player finds resources, adding between 5 and 50 gold by calling collect_gold()
