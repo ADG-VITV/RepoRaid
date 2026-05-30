@@ -113,7 +113,12 @@ class SpaceGame:
     
     def fuel_station(self):
         # Fuel station restores between 5 and 20 fuel and print appropriate message
-        pass
+        fuel_found = random.randint(5, 20)
+        previous_fuel = self.player.fuel
+        self.player.fuel = min(50, self.player.fuel + fuel_found)
+        restored = self.player.fuel - previous_fuel
+        print(f"You found a fuel station and restored {restored} fuel. Current fuel: {self.player.fuel}")
+        return restored
     
     def empty_planet(self):
         # display "This planet is barren. Nothing to see here."
