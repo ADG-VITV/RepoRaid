@@ -81,7 +81,10 @@ class SpaceGame:
     
     def alien_encounter(self):
         # Creates a random alien encounter for combat, call create_alien() and combat() and display appropriate message
-        pass
+        alien = self.create_alien()
+        print(f"A wild {alien.name} appears!")
+        self.combat(alien)
+        return alien
     
     def create_alien(self):
         # Defines possible alien enemies with varying stats
