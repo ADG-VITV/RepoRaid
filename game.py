@@ -97,7 +97,24 @@ class SpaceGame:
     def combat(self, alien):
         # Combat loop: Player and alien take turns attacking until one is defeated, loot alien if you win and
         # print appropriate messages for each outcome
-        pass
+        print(f"Combat with {alien.name} begins!")
+        while self.player.health > 0 and alien.health > 0:
+            # Player turn: 5-15 damage (same range as attack_alien docstring)
+            player_dmg = random.randint(5, 15)
+            alien.health -= player_dmg
+            print(f"You hit {alien.name} for {player_dmg}. Alien HP: {alien.health}")
+            if alien.health <= 0:
+                print(f"You defeated {alien.name}!")
+                gold = random.randint(10, 50)
+                self.player.gold += gold
+                print(f"You looted {gold} gold from {alien.name}.")
+                return "win"
+            # Alien turn: 3..max attack
+            alien_dmg = random.randint(3, max(3, alien.attack))
+            self.player.health -= alien_dmg
+            print(f"{alien.name} hits you for {alien_dmg}. Your HP: {self.player.health}")
+        print("You were defeated in combat.")
+        return "lose"
     
     def attack_alien(self, alien):
         # Player deals random damage between 5 and 15 to the alien; print appropriate message as well
