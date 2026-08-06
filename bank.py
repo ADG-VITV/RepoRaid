@@ -81,7 +81,21 @@ class Account:
     
     def apply_interest(self, rate):
         # Applies interest based on a given rate.
-        pass
+        # rate is a decimal fraction (e.g. 0.05 == 5%). Negative rates are
+        # rejected without mutating balance or transaction history.
+        if rate is None:
+            return False
+        try:
+            rate = float(rate)
+        except (TypeError, ValueError):
+            return False
+        if rate < 0:
+            return False
+        interest = self.balance * rate
+        self.balance += interest
+        # Match deposit/withdraw transaction style: (type, amount)
+        self.transactions.append(("Interest", interest))
+        return interest
 
     
     def overdraft_protection(self, amount):
