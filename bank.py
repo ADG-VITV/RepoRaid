@@ -61,7 +61,15 @@ class Account:
     
     def deposit(self, amount):
         # Deposits a positive amount to the account and records the transaction. When adding transaction to array specift "Deposit" and amount
-        pass
+        try:
+            amount = float(amount)
+        except (TypeError, ValueError):
+            return False
+        if amount <= 0:
+            return False
+        self.balance += amount
+        self.transactions.append(("Deposit", amount))
+        return True
 
     
     def withdraw(self, amount):
