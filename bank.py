@@ -66,7 +66,17 @@ class Account:
     
     def withdraw(self, amount):
         # Withdraws an amount if sufficient balance is available. When adding into transactions array, specify Withdraw and amount
-        pass
+        try:
+            amount = float(amount)
+        except (TypeError, ValueError):
+            return False
+        if amount <= 0:
+            return False
+        if amount > self.balance:
+            return False
+        self.balance -= amount
+        self.transactions.append(("Withdraw", amount))
+        return True
 
     
     def get_balance(self):
